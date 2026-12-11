@@ -56,7 +56,7 @@ flowchart LR
 要求：Node.js 18 或更高。无依赖、无构建、无需 API 密钥。
 
 ```bash
-git clone https://github.com/OWNER/LEMON.git
+git clone https://github.com/baibitinghe/LEMON.git
 cd LEMON
 
 node src/cli.mjs doctor --config configs/demo.json

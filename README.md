@@ -2,7 +2,7 @@
 
 **Contract-driven multi-agent framework for building evidence-traceable medical knowledge graphs.**
 
-[![CI](https://github.com/OWNER/LEMON/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/LEMON/actions/workflows/ci.yml)
+[![CI](https://github.com/baibitinghe/LEMON/actions/workflows/ci.yml/badge.svg)](https://github.com/baibitinghe/LEMON/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](package.json)
 
@@ -72,7 +72,7 @@ The three layers are the paper's three layers. The construction layer has two ph
 Requirements: Node.js 18 or newer. No dependencies, no build step, no API key.
 
 ```bash
-git clone https://github.com/OWNER/LEMON.git
+git clone https://github.com/baibitinghe/LEMON.git
 cd LEMON
 
 node src/cli.mjs doctor --config configs/demo.json

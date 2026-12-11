@@ -6,7 +6,7 @@ zero runtime dependencies, Node ESM, no build step.
 ## Setup
 
 ```bash
-git clone https://github.com/OWNER/LEMON.git
+git clone https://github.com/baibitinghe/LEMON.git
 cd LEMON
 node --version      # must be >= 18
 node test/unit.mjs

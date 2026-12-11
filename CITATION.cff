@@ -5,8 +5,8 @@ type: software
 version: 0.1.0
 date-released: "2026-12-11"
 license: MIT
-repository-code: "https://github.com/OWNER/LEMON"
-url: "https://github.com/OWNER/LEMON"
+repository-code: "https://github.com/baibitinghe/LEMON"
+url: "https://github.com/baibitinghe/LEMON"
 keywords:
   - knowledge graph
   - evidence traceability
