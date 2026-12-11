@@ -1,0 +1,39 @@
+{
+  "name": "lemon-framework",
+  "version": "0.1.0",
+  "description": "LEMON: a contract-driven multi-agent framework for building evidence-traceable medical knowledge graphs",
+  "type": "module",
+  "bin": {
+    "lemon": "src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "doctor": "node src/cli.mjs doctor --config configs/demo.json",
+    "demo": "node src/cli.mjs run --config configs/demo.json",
+    "plan": "node src/cli.mjs plan --config configs/demo.json",
+    "test": "node test/unit.mjs && node test/smoke.mjs",
+    "test:smoke": "node test/smoke.mjs"
+  },
+  "keywords": [
+    "knowledge-graph",
+    "evidence-traceability",
+    "multi-agent",
+    "large-language-models",
+    "medical-informatics",
+    "reproducibility"
+  ],
+  "author": "The LEMON Authors",
+  "license": "MIT",
+  "files": [
+    "src",
+    "assets",
+    "configs",
+    "docs",
+    "examples",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ]
+}

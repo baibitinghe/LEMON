@@ -1,0 +1,6 @@
+{"id":"n1","arm":"K","assertion":"Osimertinib is recommended for egfr-mutant nsclc.","source":"In patients with metastatic nsclc and egfr mutation, osimertinib is recommended as first-line therapy."}
+{"id":"n2","arm":"K","assertion":"Pembrolizumab is a first-line option for metastatic nsclc without egfr mutation.","source":"Pembrolizumab is recommended as first-line therapy for metastatic nsclc without egfr mutation."}
+{"id":"n3","arm":"K","assertion":"Concurrent chemoradiotherapy followed by durvalumab is used for unresectable stage III nsclc.","source":"In patients with unresectable stage III nsclc, concurrent chemoradiotherapy followed by durvalumab is recommended."}
+{"id":"n4","arm":"RAG","assertion":"Osimertinib is not recommended for egfr-mutant nsclc.","source":"In patients with metastatic nsclc and egfr mutation, osimertinib is recommended as first-line therapy."}
+{"id":"n5","arm":"RAG","assertion":"Pembrolizumab is recommended for egfr-mutant nsclc.","source":"Pembrolizumab is recommended as first-line therapy for metastatic nsclc without egfr mutation."}
+{"id":"n6","arm":"RAG","assertion":"Stereotactic body radiotherapy is recommended for diffuse brain metastases.","source":"In patients with oligometastatic nsclc and limited brain metastases, stereotactic body radiotherapy is recommended."}

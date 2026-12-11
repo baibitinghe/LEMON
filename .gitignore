@@ -1,0 +1,35 @@
+# Runtime output
+_demo_out/
+_demo_staging/
+out/
+staging/
+runs/
+reports/update_*.md
+
+# Model call ledgers and local credentials
+*.ledger.jsonl
+.env
+.env.*
+configs/*.local.json
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python virtual environments kept in the workspace
+.venv/
+__pycache__/
+
+# Data that must never be committed (publisher full texts, model keys)
+data/
+private/
+*.pdf
+*.docx
+!docs/**/*.docx

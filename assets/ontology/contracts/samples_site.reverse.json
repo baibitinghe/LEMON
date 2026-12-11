@@ -1,0 +1,41 @@
+{
+  "contract_id": "samples_site.reverse",
+  "ontology_version": "3.0.0",
+  "relation": "samples_site",
+  "cn": "取材部位",
+  "family": "procedure",
+  "direction": "reverse",
+  "head_types": [
+    "Anatomical_site"
+  ],
+  "tail_types": [
+    "Interventional_procedure"
+  ],
+  "definition": "某介入操作取材于某解剖部位",
+  "judgement": [
+    "ASSERTED",
+    "DISCUSSED"
+  ],
+  "routing": {
+    "require_head_type_terms": true,
+    "require_tail_type_terms": true,
+    "head_type_vocab_size": 28,
+    "tail_type_vocab_size": 98
+  },
+  "required_return": [
+    "head",
+    "tail",
+    "judgement",
+    "evidence_span",
+    "rationale",
+    "certainty",
+    "context_stage",
+    "context_histology",
+    "context_population",
+    "effect_direction",
+    "effect_size",
+    "effect_ci",
+    "effect_n"
+  ],
+  "prompt_template": "You are extracting evidence for ONE relation from ONE passage of a lung-cancer imaging paper.\n\nRELATION: samples_site (取材部位)\n  head type: Anatomical_site\n  tail type: Interventional_procedure\n  meaning : 某介入操作取材于某解剖部位\n\nPASSAGE  (section: {section})\n\"\"\"\n{text}\n\"\"\"\n\nCandidate head entities present in the passage: {head_terms}\nCandidate tail entities present in the passage: {tail_terms}\n\nTask. Report ONLY the pairs you can actually support. For each reported pair:\n  ASSERTED  - the passage states that the relation holds between them\n  DISCUSSED - the passage mentions both, but does NOT state the relation\n\nHard requirement: the evidence_span you return MUST contain BOTH the head term and\nthe tail term, copied verbatim from the passage. If you cannot find such a span,\ndo not report the pair at all. Do not enumerate pairs you cannot quote.\n\nRules.\n1. Use only what this passage says. Never use outside knowledge.\n2. Never infer the relation from the entity names alone: \"adenocarcinoma\" and\n   \"ground glass opacity\" appearing in one sentence is not an assertion.\n3. evidence_span must be copied verbatim, character for character. It is the\n   audit trail; a paraphrased span is worse than none.\n4. An empty list is a correct and preferred answer when the passage does not\n   support the relation. Returning many unsupported pairs is a failure, not\n   thoroughness.\n5. Fill the context_* and effect_* fields only when the passage states them;\n   otherwise null. Never invent a number.\n\nReturn JSON only:\n{\"assertions\": [{\"head\": \"...\", \"tail\": \"...\", \"judgement\": \"ASSERTED\"|\"DISCUSSED\",\n \"evidence_span\": \"...\", \"rationale\": \"<=15 words\", \"certainty\": \"high\"|\"medium\"|\"low\",\n \"context_stage\": null, \"context_histology\": null, \"context_population\": null,\n \"effect_direction\": null, \"effect_size\": null, \"effect_ci\": null, \"effect_n\": null}]}\n"
+}

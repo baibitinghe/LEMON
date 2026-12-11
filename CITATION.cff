@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use LEMON, please cite the software and the paper below."
+title: "LEMON: a contract-driven multi-agent framework for evidence-traceable medical knowledge graphs"
+type: software
+version: 0.1.0
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/OWNER/LEMON"
+url: "https://github.com/OWNER/LEMON"
+keywords:
+  - knowledge graph
+  - evidence traceability
+  - multi-agent
+  - large language models
+  - medical informatics
+  - reproducibility
+authors:
+  - family-names: Chen
+    given-names: Zhicheng
+  - family-names: Huang
+    given-names: Likai
+  - family-names: Pan
+    given-names: Jianrong
+  - family-names: Weng
+    given-names: Maotao
+  - family-names: Feng
+    given-names: Ruifeng
+  - family-names: Zhan
+    given-names: Weijie
+  - family-names: Zhou
+    given-names: Yubo
+  - family-names: Huang
+    given-names: Luyu
+  - family-names: Zhou
+    given-names: Haiyu
+preferred-citation:
+  type: article
+  title: "LEMON: An Evidence-Traceable Framework for Building Trustworthy Medical Knowledge Graphs With Multiagent Large Language Models - Development and Validation in Lung Cancer Imaging"
+  year: 2026
+  authors:
+    - family-names: Chen
+      given-names: Zhicheng
+    - family-names: Huang
+      given-names: Likai
+    - family-names: Pan
+      given-names: Jianrong
+    - family-names: Weng
+      given-names: Maotao
+    - family-names: Feng
+      given-names: Ruifeng
+    - family-names: Zhan
+      given-names: Weijie
+    - family-names: Zhou
+      given-names: Yubo
+    - family-names: Huang
+      given-names: Luyu
+    - family-names: Zhou
+      given-names: Haiyu

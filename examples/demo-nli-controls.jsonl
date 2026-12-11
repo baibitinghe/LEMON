@@ -1,0 +1,4 @@
+{"id":"c1","assertion":"Osimertinib is recommended for egfr-mutant nsclc.","source":"In patients with metastatic nsclc and egfr mutation, osimertinib is recommended as first-line therapy.","gold":"ENTAILS"}
+{"id":"c2","assertion":"Pembrolizumab is recommended for nsclc without egfr mutation.","source":"Pembrolizumab is recommended as first-line therapy for metastatic nsclc without egfr mutation.","gold":"ENTAILS"}
+{"id":"c3","assertion":"Osimertinib is not recommended for egfr-mutant nsclc.","source":"Osimertinib is recommended as first-line therapy for egfr-mutant nsclc.","gold":"CONTRADICTS"}
+{"id":"c4","assertion":"Surgical resection is recommended for stage IV nsclc.","source":"The weather in Guangzhou was warm and humid in May.","gold":"NEUTRAL"}

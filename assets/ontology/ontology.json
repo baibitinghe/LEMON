@@ -1,0 +1,1340 @@
+{
+  "ontology_id": "LCI-KG",
+  "version": "3.0.0",
+  "supersedes": "1.0.0 (归档/重跑前_旧语料/ontology/lci_ontology.json)",
+  "name_en": "Lung Cancer Imaging Knowledge Graph Ontology",
+  "corpus": {
+    "total_papers": 11219,
+    "topic_window": "Window 2 (2015-01 to the search date; 2026 is a partial year)",
+    "note": "modules come from the topic model; the graph is built on these papers",
+    "modules": [
+      {
+        "id": "M2",
+        "n_topics": 26,
+        "n_docs": 4162
+      },
+      {
+        "id": "M1",
+        "n_topics": 21,
+        "n_docs": 3091
+      },
+      {
+        "id": "M4",
+        "n_topics": 22,
+        "n_docs": 2343
+      },
+      {
+        "id": "M3",
+        "n_topics": 12,
+        "n_docs": 1623
+      }
+    ]
+  },
+  "entity_types": [
+    {
+      "id": "Disease",
+      "cn": "疾病",
+      "origin": "kept",
+      "definition": "肺癌及其亚型，以及需要鉴别的其他胸部疾病",
+      "cues": [
+        "cancer",
+        "carcinoma",
+        "tumor",
+        "tumour",
+        "nodule",
+        "tuberculosis",
+        "sarcoma",
+        "lymphoma",
+        "metastasis",
+        "pneumonia",
+        "sarcoidosis",
+        "aspergillosis",
+        "histoplasmosis",
+        "covid"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [],
+      "lift": {
+        "M2": 1.0,
+        "M1": 1.0,
+        "M4": 1.0,
+        "M3": 0.99
+      }
+    },
+    {
+      "id": "Imaging_sign",
+      "cn": "影像征象",
+      "origin": "kept",
+      "definition": "影像上可观察的形态学表现",
+      "cues": [
+        "sign",
+        "opacity",
+        "honeycombing",
+        "tree-in-bud",
+        "cavitation",
+        "consolidation",
+        "halo",
+        "ground-glass",
+        "nodule",
+        "pattern"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M3"
+      ],
+      "lift": {
+        "M2": 0.95,
+        "M1": 0.6,
+        "M4": 1.12,
+        "M3": 1.72
+      }
+    },
+    {
+      "id": "Imaging_modality",
+      "cn": "影像模态",
+      "origin": "split",
+      "definition": "成像设备与检查方式（介入操作已拆出为 Interventional_procedure）",
+      "cues": [
+        "ct",
+        "pet",
+        "mri",
+        "radiograph",
+        "radiography",
+        "ultrasound",
+        "sonograph",
+        "scintigraph",
+        "spect",
+        "fdg",
+        "echocardiograph",
+        "mammograph"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [],
+      "lift": {
+        "M2": 1.21,
+        "M1": 0.68,
+        "M4": 0.98,
+        "M3": 1.11
+      }
+    },
+    {
+      "id": "Interventional_procedure",
+      "cn": "介入操作",
+      "origin": "new",
+      "definition": "经支气管/经胸的取材与介入诊断操作",
+      "cues": [
+        "tbna",
+        "ebus",
+        "eus",
+        "fna",
+        "transbronchial",
+        "endobronchial",
+        "aspiration",
+        "needle",
+        "biopsy",
+        "cryobiopsy",
+        "brushing",
+        "lavage"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [],
+      "lift": {
+        "M2": 0.64,
+        "M1": 0.95,
+        "M4": 1.39,
+        "M3": 1.47
+      }
+    },
+    {
+      "id": "Quantitative_feature",
+      "cn": "定量特征",
+      "origin": "kept",
+      "definition": "影像组学特征、AI 评分、定量测量指标",
+      "cues": [
+        "radiomic",
+        "radiomics",
+        "lasso",
+        "texture",
+        "histogram",
+        "volume",
+        "suv",
+        "uptake",
+        "feature",
+        "deep",
+        "nomogram"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [],
+      "lift": {
+        "M2": 1.24,
+        "M1": 1.0,
+        "M4": 0.78,
+        "M3": 0.7
+      }
+    },
+    {
+      "id": "Molecular_biomarker",
+      "cn": "分子标志物",
+      "origin": "kept",
+      "definition": "驱动基因、免疫标志物、分子分型标记",
+      "cues": [
+        "kras",
+        "egfr",
+        "alk",
+        "ros1",
+        "braf",
+        "met",
+        "her2",
+        "pd-l1",
+        "mutation",
+        "mutation",
+        "genomic",
+        "driver",
+        "biomarker",
+        "tmb"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1"
+      ],
+      "lift": {
+        "M2": 0.65,
+        "M1": 2.09,
+        "M4": 0.64,
+        "M3": 0.34
+      }
+    },
+    {
+      "id": "Anatomical_site",
+      "cn": "解剖部位",
+      "origin": "kept",
+      "definition": "肺及胸部相关解剖结构",
+      "cues": [
+        "lung",
+        "lobe",
+        "vena",
+        "cava",
+        "svc",
+        "atrium",
+        "cardiac",
+        "mediastin",
+        "pleura",
+        "bronchus",
+        "vessel",
+        "chest wall",
+        "hilum"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [],
+      "lift": {
+        "M2": 1.0,
+        "M1": 1.0,
+        "M4": 1.0,
+        "M3": 1.0
+      }
+    },
+    {
+      "id": "Staging_system",
+      "cn": "分期系统",
+      "origin": "kept",
+      "definition": "肿瘤分期与报告结构化系统",
+      "cues": [
+        "tnm",
+        "staging",
+        "stage",
+        "iaslc",
+        "classification",
+        "report",
+        "recist",
+        "lu-rads"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [],
+      "lift": {
+        "M2": 0.89,
+        "M1": 1.13,
+        "M4": 1.08,
+        "M3": 0.93
+      }
+    },
+    {
+      "id": "Outcome",
+      "cn": "结局",
+      "origin": "kept",
+      "definition": "临床终点与预后指标",
+      "cues": [
+        "survival",
+        "prognosis",
+        "recurrence",
+        "mortality",
+        "progression",
+        "response",
+        "recurrence",
+        "survival",
+        "os",
+        "pfs",
+        "dfs"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [],
+      "lift": {
+        "M2": 0.88,
+        "M1": 1.47,
+        "M4": 0.85,
+        "M3": 0.63
+      }
+    },
+    {
+      "id": "Population_risk",
+      "cn": "人群与风险因素",
+      "origin": "kept",
+      "definition": "筛查资格、暴露史、体成分等",
+      "cues": [
+        "screening",
+        "smoker",
+        "smoking",
+        "risk",
+        "exposure",
+        "comorbidity",
+        "population",
+        "epidemiolog",
+        "age",
+        "occupational"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [],
+      "lift": {
+        "M2": 1.05,
+        "M1": 1.17,
+        "M4": 0.75,
+        "M3": 0.9
+      }
+    },
+    {
+      "id": "Guideline",
+      "cn": "指南",
+      "origin": "kept",
+      "definition": "学会指南、共识声明、推荐规范",
+      "cues": [
+        "guideline",
+        "consensus",
+        "recommendation",
+        "statement",
+        "protocol",
+        "criteria"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [],
+      "lift": {
+        "M2": 1.21,
+        "M1": 1.3,
+        "M4": 0.51,
+        "M3": 0.6
+      }
+    },
+    {
+      "id": "Clinical_trial",
+      "cn": "临床试验",
+      "origin": "kept",
+      "definition": "具名的大型筛查或治疗试验",
+      "cues": [
+        "trial",
+        "nelson",
+        "nlst",
+        "randomized",
+        "randomised",
+        "phase",
+        "multicentre",
+        "multicenter"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [],
+      "lift": {
+        "M2": 1.34,
+        "M1": 1.44,
+        "M4": 0.31,
+        "M3": 0.3
+      }
+    },
+    {
+      "id": "Study_design",
+      "cn": "研究设计",
+      "origin": "kept",
+      "definition": "研究类型与证据来源",
+      "cues": [
+        "retrospective",
+        "prospective",
+        "cohort",
+        "series",
+        "report",
+        "meta-analysis",
+        "review",
+        "observational",
+        "validation"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [],
+      "lift": {
+        "M2": 0.94,
+        "M1": 1.0,
+        "M4": 1.08,
+        "M3": 1.05
+      }
+    },
+    {
+      "id": "AI_method",
+      "cn": "人工智能方法",
+      "origin": "kept",
+      "definition": "AI/机器学习方法学实体",
+      "cues": [
+        "learning",
+        "neural",
+        "cnn",
+        "transformer",
+        "network",
+        "model",
+        "algorithm",
+        "artificial",
+        "machine",
+        "attention"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M2"
+      ],
+      "lift": {
+        "M2": 1.69,
+        "M1": 0.83,
+        "M4": 0.36,
+        "M3": 0.46
+      }
+    },
+    {
+      "id": "Therapeutic_agent",
+      "cn": "治疗药物",
+      "origin": "new",
+      "definition": "具体药物与具名治疗方案（从旧的 Treatment 拆出）",
+      "cues": [
+        "pembrolizumab",
+        "nivolumab",
+        "atezolizumab",
+        "durvalumab",
+        "osimertinib",
+        "afatinib",
+        "erlotinib",
+        "gefitinib",
+        "crizotinib",
+        "chemotherapy",
+        "bevacizumab",
+        "docetaxel"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1"
+      ],
+      "lift": {
+        "M2": 0.5,
+        "M1": 1.78,
+        "M4": 1.16,
+        "M3": 0.55
+      }
+    },
+    {
+      "id": "Therapeutic_class",
+      "cn": "治疗类别",
+      "origin": "new",
+      "definition": "治疗类别与作用机制（从旧的 Treatment 拆出）",
+      "cues": [
+        "ici",
+        "icis",
+        "checkpoint",
+        "immunotherapy",
+        "immuno-oncology",
+        "tki",
+        "targeted",
+        "chemotherap",
+        "radiotherapy",
+        "chemoradiotherapy",
+        "adjuvant",
+        "neoadjuvant"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1"
+      ],
+      "lift": {
+        "M2": 0.7,
+        "M1": 1.88,
+        "M4": 0.85,
+        "M3": 0.31
+      }
+    },
+    {
+      "id": "Adverse_event",
+      "cn": "不良事件",
+      "origin": "new",
+      "definition": "治疗相关不良事件与免疫毒性",
+      "cues": [
+        "iraes",
+        "myocarditis",
+        "pneumonitis",
+        "toxicity",
+        "toxicities",
+        "colitis",
+        "thyroiditis",
+        "hypophysitis",
+        "hepatitis",
+        "rash",
+        "adverse"
+      ],
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1"
+      ],
+      "lift": {
+        "M2": 0.31,
+        "M1": 2.28,
+        "M4": 0.5,
+        "M3": 1.07
+      }
+    },
+    {
+      "id": "Pathogen",
+      "cn": "病原体",
+      "origin": "new",
+      "definition": "感染性模仿病的致病微生物",
+      "cues": [
+        "mycobacterium",
+        "tuberculosis",
+        "tuberculous",
+        "ntm",
+        "aspergillus",
+        "aspergillosis",
+        "histoplasma",
+        "histoplasmosis",
+        "cryptococcus",
+        "candida",
+        "fungal",
+        "mdr"
+      ],
+      "present_in": [
+        "M2",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M3"
+      ],
+      "lift": {
+        "M2": 0.51,
+        "M1": 0.2,
+        "M4": 0.58,
+        "M3": 4.39
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "has_imaging_modality",
+      "cn": "影像模态",
+      "family": "imaging_disease",
+      "head_types": [
+        "Disease",
+        "Imaging_sign",
+        "Anatomical_site"
+      ],
+      "tail_types": [
+        "Imaging_modality"
+      ],
+      "definition": "疾病/征象/部位通过某影像模态评估",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M3"
+      ]
+    },
+    {
+      "id": "has_sign",
+      "cn": "影像征象",
+      "family": "imaging_disease",
+      "head_types": [
+        "Disease"
+      ],
+      "tail_types": [
+        "Imaging_sign"
+      ],
+      "definition": "疾病表现为某影像征象",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M3"
+      ]
+    },
+    {
+      "id": "suggests_diagnosis",
+      "cn": "提示诊断",
+      "family": "imaging_disease",
+      "head_types": [
+        "Imaging_sign",
+        "Imaging_modality",
+        "Quantitative_feature"
+      ],
+      "tail_types": [
+        "Disease"
+      ],
+      "definition": "征象/模态提示某诊断",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M3"
+      ]
+    },
+    {
+      "id": "confirms_diagnosis",
+      "cn": "确诊",
+      "family": "imaging_disease",
+      "head_types": [
+        "Imaging_modality",
+        "Interventional_procedure"
+      ],
+      "tail_types": [
+        "Disease"
+      ],
+      "definition": "检查手段或介入操作用于确诊",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": []
+    },
+    {
+      "id": "differentiates_from",
+      "cn": "鉴别诊断",
+      "family": "differential_evidence",
+      "head_types": [
+        "Disease",
+        "Imaging_sign"
+      ],
+      "tail_types": [
+        "Disease",
+        "Imaging_sign"
+      ],
+      "definition": "两个易混淆的疾病或征象需相互鉴别",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M3"
+      ]
+    },
+    {
+      "id": "recommended_by",
+      "cn": "推荐来源",
+      "family": "differential_evidence",
+      "head_types": [
+        "Imaging_modality",
+        "Staging_system",
+        "Therapeutic_agent",
+        "Therapeutic_class",
+        "Interventional_procedure",
+        "Quantitative_feature"
+      ],
+      "tail_types": [
+        "Guideline",
+        "Staging_system"
+      ],
+      "definition": "检查/标准/治疗被指南推荐",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1"
+      ]
+    },
+    {
+      "id": "evidence_from",
+      "cn": "证据来源",
+      "family": "differential_evidence",
+      "head_types": [
+        "Disease",
+        "Imaging_sign",
+        "Imaging_modality",
+        "Quantitative_feature",
+        "Therapeutic_agent",
+        "Therapeutic_class",
+        "Molecular_biomarker",
+        "Adverse_event",
+        "Pathogen"
+      ],
+      "tail_types": [
+        "Clinical_trial",
+        "Study_design",
+        "Guideline"
+      ],
+      "definition": "断言由某研究/试验支持",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1",
+        "M3"
+      ]
+    },
+    {
+      "id": "validated_by",
+      "cn": "独立验证",
+      "family": "differential_evidence",
+      "head_types": [
+        "Disease",
+        "Imaging_sign",
+        "Imaging_modality",
+        "Quantitative_feature",
+        "Therapeutic_agent",
+        "Therapeutic_class"
+      ],
+      "tail_types": [
+        "Study_design",
+        "Clinical_trial"
+      ],
+      "definition": "断言被独立研究验证",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1",
+        "M3"
+      ]
+    },
+    {
+      "id": "supersedes",
+      "cn": "取代",
+      "family": "differential_evidence",
+      "head_types": [
+        "Guideline",
+        "Staging_system"
+      ],
+      "tail_types": [
+        "Guideline",
+        "Staging_system"
+      ],
+      "definition": "新版指南/标准取代旧版",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": []
+    },
+    {
+      "id": "quantifies",
+      "cn": "定量刻画",
+      "family": "quantitative_prognosis",
+      "head_types": [
+        "Quantitative_feature"
+      ],
+      "tail_types": [
+        "Imaging_sign",
+        "Disease"
+      ],
+      "definition": "定量特征刻画某征象或疾病",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M3"
+      ]
+    },
+    {
+      "id": "predicts",
+      "cn": "预测",
+      "family": "quantitative_prognosis",
+      "head_types": [
+        "Imaging_modality",
+        "Quantitative_feature",
+        "Molecular_biomarker",
+        "Imaging_sign"
+      ],
+      "tail_types": [
+        "Outcome"
+      ],
+      "definition": "影像/特征/标志物预测临床结局",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1",
+        "M3"
+      ]
+    },
+    {
+      "id": "stratifies_by",
+      "cn": "分层依据",
+      "family": "quantitative_prognosis",
+      "head_types": [
+        "Disease",
+        "Outcome"
+      ],
+      "tail_types": [
+        "Molecular_biomarker",
+        "Quantitative_feature",
+        "Population_risk",
+        "Staging_system"
+      ],
+      "definition": "疾病或结局按某标志物/特征/风险因素分层",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1"
+      ]
+    },
+    {
+      "id": "correlates_with",
+      "cn": "相关",
+      "family": "quantitative_prognosis",
+      "head_types": [
+        "Imaging_sign",
+        "Quantitative_feature",
+        "Molecular_biomarker",
+        "Imaging_modality",
+        "Outcome",
+        "Adverse_event"
+      ],
+      "tail_types": [
+        "Imaging_sign",
+        "Quantitative_feature",
+        "Molecular_biomarker",
+        "Imaging_modality",
+        "Outcome",
+        "Adverse_event"
+      ],
+      "definition": "两个实体存在统计相关",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1",
+        "M3"
+      ]
+    },
+    {
+      "id": "improves_detection_of",
+      "cn": "提升检出",
+      "family": "quantitative_prognosis",
+      "head_types": [
+        "AI_method",
+        "Imaging_modality"
+      ],
+      "tail_types": [
+        "Disease",
+        "Imaging_sign"
+      ],
+      "definition": "AI 方法或模态提升某病变检出",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M2",
+        "M3"
+      ]
+    },
+    {
+      "id": "associated_with_subtype",
+      "cn": "亚型相关",
+      "family": "molecular_imaging",
+      "head_types": [
+        "Molecular_biomarker"
+      ],
+      "tail_types": [
+        "Disease",
+        "Imaging_sign",
+        "Imaging_modality"
+      ],
+      "definition": "影像表现与分子亚型相关",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1",
+        "M3"
+      ]
+    },
+    {
+      "id": "predicts_response_to",
+      "cn": "预测治疗反应",
+      "family": "molecular_imaging",
+      "head_types": [
+        "Molecular_biomarker",
+        "Quantitative_feature",
+        "Imaging_sign"
+      ],
+      "tail_types": [
+        "Therapeutic_agent",
+        "Therapeutic_class"
+      ],
+      "definition": "标志物/特征预测对某治疗的反应",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1",
+        "M3"
+      ]
+    },
+    {
+      "id": "emerging_evidence_for",
+      "cn": "新兴证据",
+      "family": "temporal",
+      "head_types": [
+        "Study_design",
+        "Clinical_trial"
+      ],
+      "tail_types": [
+        "Disease",
+        "Imaging_sign",
+        "Imaging_modality",
+        "Molecular_biomarker",
+        "Therapeutic_agent",
+        "Therapeutic_class"
+      ],
+      "definition": "来自增长型主题的新兴证据",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1",
+        "M3"
+      ]
+    },
+    {
+      "id": "declining_evidence_for",
+      "cn": "衰退证据",
+      "family": "temporal",
+      "head_types": [
+        "Study_design",
+        "Clinical_trial"
+      ],
+      "tail_types": [
+        "Disease",
+        "Imaging_sign",
+        "Imaging_modality"
+      ],
+      "definition": "来自衰退型主题的过时证据",
+      "origin": "kept",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M3"
+      ]
+    },
+    {
+      "id": "treats",
+      "cn": "治疗",
+      "family": "therapeutic",
+      "head_types": [
+        "Therapeutic_agent",
+        "Therapeutic_class"
+      ],
+      "tail_types": [
+        "Disease"
+      ],
+      "definition": "某药物或治疗类别用于治疗某疾病",
+      "origin": "new",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1"
+      ]
+    },
+    {
+      "id": "causes_adverse_event",
+      "cn": "导致不良事件",
+      "family": "therapeutic",
+      "head_types": [
+        "Therapeutic_agent",
+        "Therapeutic_class"
+      ],
+      "tail_types": [
+        "Adverse_event"
+      ],
+      "definition": "某治疗导致某不良事件/免疫毒性",
+      "origin": "new",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M1"
+      ]
+    },
+    {
+      "id": "caused_by_pathogen",
+      "cn": "由病原体引起",
+      "family": "therapeutic",
+      "head_types": [
+        "Disease"
+      ],
+      "tail_types": [
+        "Pathogen"
+      ],
+      "definition": "某疾病由某病原微生物引起",
+      "origin": "new",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": [
+        "M3"
+      ]
+    },
+    {
+      "id": "performed_for",
+      "cn": "用于诊断",
+      "family": "procedure",
+      "head_types": [
+        "Interventional_procedure"
+      ],
+      "tail_types": [
+        "Disease"
+      ],
+      "definition": "某介入操作用于诊断/取材某疾病",
+      "origin": "new",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": []
+    },
+    {
+      "id": "samples_site",
+      "cn": "取材部位",
+      "family": "procedure",
+      "head_types": [
+        "Interventional_procedure"
+      ],
+      "tail_types": [
+        "Anatomical_site"
+      ],
+      "definition": "某介入操作取材于某解剖部位",
+      "origin": "new",
+      "present_in": [
+        "M2",
+        "M1",
+        "M4",
+        "M3"
+      ],
+      "characteristic_in": []
+    }
+  ],
+  "relation_families": [
+    {
+      "id": "imaging_disease",
+      "cn": "影像-疾病族"
+    },
+    {
+      "id": "differential_evidence",
+      "cn": "鉴别与证据族"
+    },
+    {
+      "id": "quantitative_prognosis",
+      "cn": "定量与预后族"
+    },
+    {
+      "id": "molecular_imaging",
+      "cn": "分子-影像族"
+    },
+    {
+      "id": "temporal",
+      "cn": "时序演化族"
+    },
+    {
+      "id": "therapeutic",
+      "cn": "治疗与毒性族（v3 新增）"
+    },
+    {
+      "id": "procedure",
+      "cn": "介入操作族（v3 新增）"
+    }
+  ],
+  "evidence_levels": [
+    {
+      "rank": 7,
+      "id": "guideline",
+      "cn": "指南/共识",
+      "score": 1.0
+    },
+    {
+      "rank": 6,
+      "id": "systematic_review",
+      "cn": "系统综述/Meta 分析",
+      "score": 0.9
+    },
+    {
+      "rank": 5,
+      "id": "rct",
+      "cn": "随机对照试验",
+      "score": 0.85
+    },
+    {
+      "rank": 4,
+      "id": "prospective_cohort",
+      "cn": "前瞻性队列",
+      "score": 0.7
+    },
+    {
+      "rank": 3,
+      "id": "retrospective_cohort",
+      "cn": "回顾性队列",
+      "score": 0.55
+    },
+    {
+      "rank": 2,
+      "id": "case_series",
+      "cn": "病例系列",
+      "score": 0.4
+    },
+    {
+      "rank": 1,
+      "id": "case_report",
+      "cn": "病例报告",
+      "score": 0.25
+    }
+  ],
+  "graph_materialization": {
+    "node_types": [
+      "Entity",
+      "Paper",
+      "Topic"
+    ],
+    "knowledge_edges": [
+      "has_imaging_modality",
+      "has_sign",
+      "suggests_diagnosis",
+      "confirms_diagnosis",
+      "differentiates_from",
+      "recommended_by",
+      "evidence_from",
+      "validated_by",
+      "supersedes",
+      "quantifies",
+      "predicts",
+      "stratifies_by",
+      "correlates_with",
+      "improves_detection_of",
+      "associated_with_subtype",
+      "predicts_response_to",
+      "emerging_evidence_for",
+      "declining_evidence_for",
+      "treats",
+      "causes_adverse_event",
+      "caused_by_pathogen",
+      "performed_for",
+      "samples_site"
+    ],
+    "provenance_edges": [
+      "ASSERTS",
+      "MENTIONS",
+      "BELONGS_TO"
+    ],
+    "tiers": {
+      "rule": "tier from the 5th percentile of the Beta posterior, not from a support-count threshold",
+      "core": "Beta(1+n_eff, 1+m_eff) 5th percentile >= 0.80",
+      "extended": ">= 0.50",
+      "candidate": "otherwise"
+    },
+    "edge_fields_required": [
+      "evidence_pids",
+      "papers_asserted",
+      "papers_discussed",
+      "negative_ratio",
+      "n_eff",
+      "m_eff",
+      "posterior_mean",
+      "posterior_lo",
+      "posterior_hi",
+      "max_evidence_level",
+      "specificity",
+      "lift",
+      "cond_prob",
+      "tail_degree",
+      "conflict_flag",
+      "channel",
+      "source"
+    ],
+    "node_fields_required": [
+      "scope",
+      "papers_discussed",
+      "papers_with_edges",
+      "coverage_ratio",
+      "in_degree",
+      "out_degree"
+    ]
+  }
+}

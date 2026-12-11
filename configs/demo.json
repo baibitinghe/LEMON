@@ -1,0 +1,224 @@
+{
+  "_note": "Offline end-to-end demo: bibliography -> evidence-traceable graph -> four-arm plumbing test. Uses the built-in mock provider; no network, no API key, no cost.",
+  "name": "lemon-demo",
+  "root": "..",
+  "paths": {
+    "inputFile": "examples/demo-list.jsonl",
+    "outDir": "_demo_out",
+    "stagingDir": "_demo_staging",
+    "reportsDir": "_demo_out/reports",
+    "assetsDir": "assets"
+  },
+  "dedupeKeys": ["doi", "eid", "title_norm"],
+  "llm": {
+    "provider": "mock",
+    "model": "mock-1",
+    "concurrency": 8,
+    "temperature": 0,
+    "ledger": "_demo_staging/llm_ledger.jsonl"
+  },
+  "extraction": {
+    "maxTextChars": 6000,
+    "maxTermsPerSide": 12,
+    "maxContractsPerChunk": 4,
+    "maxTermDfFrac": 1.0
+  },
+  "modules": [
+    { "id": "M1", "label": "Imaging diagnosis and interventional sampling" },
+    { "id": "M2", "label": "Therapy, molecular typing and immune toxicity" },
+    { "id": "M3", "label": "Infectious and inflammatory mimics" },
+    { "id": "M4", "label": "Morphology, vascular and rare lesions" },
+    { "id": "M5", "label": "Curated guideline layer" }
+  ],
+
+  "pipeline": [
+    {
+      "id": "ingest",
+      "layer": "A1",
+      "title": "bibliography ingest and dedupe",
+      "kind": "builtin",
+      "builtin": "a1_ingest",
+      "gates": [
+        { "name": "records_written", "type": "minRows", "layer": "A1", "file": "records.jsonl", "min": 10 },
+        { "name": "title_present", "type": "fieldRate", "layer": "A1", "file": "records.jsonl", "field": "title", "min": 1 }
+      ]
+    },
+    {
+      "id": "screen",
+      "layer": "A2",
+      "title": "rule-based screening",
+      "kind": "builtin",
+      "builtin": "a2_screen",
+      "rules": {
+        "minYear": 2015,
+        "languages": ["english", "eng", "en"],
+        "documentTypes": ["article", "review", "journal article", "guideline", "consensus"],
+        "cancerTerms": ["lung cancer", "lung carcinoma", "nsclc", "lung adenocarcinoma", "lung neoplasm", "pulmonary carcinoma"],
+        "imagingTerms": ["ct", "computed tomography", "pet", "positron emission", "mri", "magnetic resonance", "radiograph", "ultrasound", "imaging", "radiomic", "radiomics"]
+      },
+      "gates": [
+        { "name": "screened_nonempty", "type": "minRows", "layer": "A2", "file": "screened.jsonl", "min": 1 },
+        { "name": "screening_accounts", "type": "jsonValue", "layer": "A2", "file": "screening_report.json", "field": "account_gap", "op": "==", "value": 0 },
+        { "name": "exclusions_attributed", "type": "fieldRate", "layer": "A2", "file": "screening_rejected.jsonl", "field": "reason", "min": 1, "allowEmpty": true }
+      ]
+    },
+    {
+      "id": "fetch",
+      "layer": "A3",
+      "title": "full-text availability",
+      "kind": "builtin",
+      "builtin": "a3_fetch",
+      "gates": [
+        { "name": "status_present", "type": "fieldRate", "layer": "A3", "file": "fetched.jsonl", "field": "status", "min": 1 },
+        { "name": "some_missing", "type": "jsonValue", "layer": "A3", "file": "fetch_report.json", "field": "missing", "op": ">=", "value": 1 }
+      ]
+    },
+    {
+      "id": "manual_recovery",
+      "layer": "A4",
+      "title": "manual full-text recovery (human in the loop)",
+      "kind": "human",
+      "fromLayer": "A3",
+      "from": "fetched.jsonl",
+      "pendingValue": "missing",
+      "worklist": "worklist.csv",
+      "ledger": "decision_ledger.jsonl",
+      "generateWorklist": true,
+      "onUndecided": "auto",
+      "_allowAuto": true,
+      "instruction": "Every pending paper needs a terminal state: recovered / no-free-version / ill-requested / author-requested / abandoned (note required for abandoned).",
+      "gates": [
+        { "name": "all_decided", "type": "jsonValue", "layer": "A4", "file": "recovery_report.json", "field": "undecided", "op": "<=", "value": 0 },
+        { "name": "abandoned_has_note", "type": "jsonValue", "layer": "A4", "file": "recovery_report.json", "field": "abandoned_without_note", "op": "<=", "value": 0 }
+      ]
+    },
+    {
+      "id": "corpus",
+      "layer": "A5",
+      "title": "corpus finalisation and chunking",
+      "kind": "builtin",
+      "builtin": "a5_corpus",
+      "targetWords": 800,
+      "minWords": 25,
+      "overlapSentences": 1,
+      "gates": [
+        { "name": "papers_written", "type": "minRows", "layer": "A5", "file": "papers.jsonl", "min": 1 },
+        { "name": "chunks_written", "type": "minRows", "layer": "A5", "file": "chunks.jsonl", "min": 1 },
+        { "name": "scope_marked", "type": "fieldRate", "layer": "A5", "file": "papers.jsonl", "field": "scope", "min": 1 }
+      ]
+    },
+    {
+      "id": "bibliometrics",
+      "layer": "B1",
+      "title": "bibliometric characterisation",
+      "kind": "builtin",
+      "builtin": "b1_bibliometrics",
+      "gates": [
+        { "name": "bib_written", "type": "jsonValue", "layer": "B1", "file": "bibliometrics.json", "field": "n_papers", "op": ">=", "value": 1 }
+      ]
+    },
+    {
+      "id": "topics",
+      "layer": "B2",
+      "title": "topic discovery",
+      "kind": "builtin",
+      "builtin": "b2_topics",
+      "nTopics": 8,
+      "gates": [
+        { "name": "topics_found", "type": "jsonValue", "layer": "B2", "file": "topics.json", "field": "n_topics", "op": ">=", "value": 2 }
+      ]
+    },
+    {
+      "id": "modules",
+      "layer": "B3",
+      "title": "module derivation and M5 guideline subset",
+      "kind": "builtin",
+      "builtin": "b3_modules",
+      "nModules": 4,
+      "gates": [
+        { "name": "modules_derived", "type": "jsonValue", "layer": "B3", "file": "modules.json", "field": "n_modules", "op": ">=", "value": 1 },
+        { "name": "guideline_subset_found", "type": "jsonValue", "layer": "B3", "file": "modules.json", "field": "m5.candidate_papers", "op": ">=", "value": 1 }
+      ]
+    },
+    {
+      "id": "ontology",
+      "layer": "B4",
+      "title": "ontology and contract compilation",
+      "kind": "builtin",
+      "builtin": "b4_ontology",
+      "gates": [
+        { "name": "bundle_valid", "type": "jsonValue", "layer": "B4", "file": "bundle_report.json", "field": "error_count", "op": "==", "value": 0 },
+        { "name": "all_relations_contracted", "type": "jsonValue", "layer": "B4", "file": "bundle_report.json", "field": "missing_contract_relations_count", "op": "==", "value": 0 },
+        { "name": "m5_chunks", "type": "jsonValue", "layer": "B4", "file": "bundle_report.json", "field": "modules.guideline_chunks", "op": ">=", "value": 1 }
+      ]
+    },
+    {
+      "id": "routing",
+      "layer": "L1",
+      "title": "contract routing and cost estimate",
+      "kind": "builtin",
+      "builtin": "l1_plan",
+      "gates": [
+        { "name": "calls_planned", "type": "jsonValue", "layer": "L1", "file": "routing_report.json", "field": "total_calls", "op": ">=", "value": 1 }
+      ]
+    },
+    {
+      "id": "extract",
+      "layer": "L2",
+      "title": "contract-driven extraction (the only corpus-scale model layer)",
+      "kind": "builtin",
+      "builtin": "l2_extract",
+      "needsModel": true,
+      "gates": [
+        { "name": "assertions_returned", "type": "jsonValue", "layer": "L2", "file": "extraction_report.json", "field": "assertions", "op": ">=", "value": 1 },
+        { "name": "no_parse_errors", "type": "jsonValue", "layer": "L2", "file": "extraction_report.json", "field": "parse_errors", "op": "==", "value": 0 }
+      ]
+    },
+    {
+      "id": "validate",
+      "layer": "L3",
+      "title": "evidence grounding and adjudication",
+      "kind": "builtin",
+      "builtin": "l3_validate",
+      "gates": [
+        { "name": "verbatim_pass", "type": "verbatim", "layer": "L3", "file": "triples_validated.jsonl", "field": "evidence_span", "min": 1 },
+        { "name": "no_account_gap", "type": "jsonValue", "layer": "L3", "file": "validation_report.json", "field": "overall.account_gap", "op": "==", "value": 0 },
+        { "name": "rejections_attributed", "type": "fieldRate", "layer": "L3", "file": "triples_rejected.jsonl", "field": "reason", "min": 1, "allowEmpty": true },
+        { "name": "guideline_records_kept", "type": "jsonValue", "layer": "L3", "file": "validation_report.json", "field": "guideline.kept", "op": ">=", "value": 1 }
+      ]
+    },
+    {
+      "id": "materialise",
+      "layer": "L4",
+      "title": "aggregation, tiers, conflict flags, evidence ledger",
+      "kind": "builtin",
+      "builtin": "l4_materialise",
+      "computeCoverage": true,
+      "gates": [
+        { "name": "nodes_written", "type": "minRows", "layer": "L4", "file": "nodes.jsonl", "min": 1 },
+        { "name": "edges_written", "type": "minRows", "layer": "L4", "file": "edges.jsonl", "min": 1 },
+        { "name": "edges_unique", "type": "uniqueKeys", "layer": "L4", "file": "edges.jsonl", "key": ["head", "relation", "tail"] },
+        { "name": "evidence_has_edge", "type": "fieldRate", "layer": "L4", "file": "evidence.jsonl", "field": "edge_id", "min": 1 },
+        { "name": "every_span_present", "type": "jsonValue", "layer": "L4", "file": "graph_report.json", "field": "evidence_without_span", "op": "==", "value": 0 },
+        { "name": "m5_edges", "type": "jsonValue", "layer": "L4", "file": "graph_report.json", "field": "parts.M5", "op": ">=", "value": 1 }
+      ]
+    }
+  ],
+
+  "layerGates": {
+    "L4": [
+      { "name": "evidence_nonempty", "type": "minRows", "layer": "L4", "file": "evidence.jsonl", "min": 1 }
+    ]
+  },
+  "report": { "flagNodeDeltaPct": 20, "flagEdgeDeltaPct": 20 },
+
+  "validation": {
+    "bank": "examples/demo-bank.jsonl",
+    "outDir": "_demo_out/V_validation",
+    "models": [{ "label": "mock", "provider": "mock", "model": "mock-1" }],
+    "arms": ["A", "E", "G", "K"],
+    "maxG": 8,
+    "nliPairs": "examples/demo-nli-pairs.jsonl",
+    "nliControls": "examples/demo-nli-controls.jsonl"
+  }
+}
