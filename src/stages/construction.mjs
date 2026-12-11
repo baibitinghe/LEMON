@@ -15,8 +15,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  ensureDir, readJson, writeJson, readJsonl, writeJsonl, appendJsonl,
-  normalizeTerm, words, sentenceSpans,
+  ensureDir, writeJson, readJsonl, writeJsonl, appendJsonl,
+  normalizeTerm, words,
 } from '../util.mjs';
 import {
   loadOntology, indexContracts, Gazetteer, routeChunk, fillTemplate,
@@ -351,7 +351,6 @@ export async function l3_validate(stage, ctx) {
   const bundle = bundleFor(cfg);
   const papers = papersOf(cfg);
   const gaz = new Gazetteer(bundle.gazetteer, { nPapers: papers.length, maxDfFrac: 1 });
-  const paperById = new Map(papers.map((p) => [p.pid, p]));
   const chunks = readJsonl(path.join(dirOf(cfg, 'A5'), 'chunks.jsonl'));
   const byChunk = new Map(chunks.map((c) => [c.chunk_id, c.text]));
 

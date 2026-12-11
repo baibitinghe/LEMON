@@ -9,9 +9,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  ensureDir, readJson, writeJson, readJsonl, writeJsonl,
-  normalizeTerm, normalizeTitle, sha256Text, shortId, sentenceSpans,
-  countLines,
+  ensureDir, writeJson, readJsonl, writeJsonl,
+  normalizeTerm, normalizeTitle, shortId, sentenceSpans,
 } from '../util.mjs';
 import { readExport, keyOf, fingerprint, loadExistingKeys, diffNew } from '../incremental.mjs';
 

@@ -5,7 +5,6 @@
 // pre-specified distractor types) because arm comparisons are only meaningful
 // if every arm sees the same item.
 
-import fs from 'node:fs';
 import path from 'node:path';
 import { readJsonl, readJson, writeJson, exists } from '../util.mjs';
 

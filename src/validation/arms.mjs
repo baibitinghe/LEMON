@@ -9,9 +9,8 @@
 // All four arms share the same header, question and output instruction. Only
 // the evidence block differs, which is what makes the contrast interpretable.
 
-import fs from 'node:fs';
 import path from 'node:path';
-import { ensureDir, writeJson, writeJsonl, readJsonl, tokenize, normalizeTerm, exists, hash32 } from '../util.mjs';
+import { ensureDir, writeJson, writeJsonl, readJsonl, tokenize, normalizeTerm, exists } from '../util.mjs';
 import { loadBank, normaliseItem } from './bank.mjs';
 
 const HEADER = 'You are a thoracic oncologist. A multidisciplinary team asks you to assess the following real lung-cancer case.';

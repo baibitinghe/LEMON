@@ -8,7 +8,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { readJsonl, writeJson, normalizeTerm, tokenize, log as L } from '../util.mjs';
+import { readJsonl, writeJson, tokenize } from '../util.mjs';
 import { LLMClient } from '../llm/client.mjs';
 
 const LABELS = ['ENTAILS', 'NEUTRAL', 'CONTRADICTS'];
@@ -31,6 +31,26 @@ function judgePrompt(assertion, source) {
   return `You are a blinded natural-language-inference judge.\n\nASSERTION:\n"${assertion}"\n\nSOURCE:\n"${source}"\n\nReturn JSON only: {"label":"ENTAILS"|"NEUTRAL"|"CONTRADICTS","rationale":"<=20 words"}`;
 }
 
+async function judgeOne(client, assertion, source, meta = {}) {
+  if (client.provider === 'mock') {
+    return { label: lexicalJudge(assertion, source), rationale: 'lexical heuristic (mock judge)' };
+  }
+  const text = await client.complete({
+    system: 'You are a careful, blinded NLI judge.',
+    user: judgePrompt(assertion, source),
+    stage: 'v_nli',
+    json: true,
+    meta,
+  });
+  try {
+    const j = JSON.parse(text);
+    const label = String(j.label || '').toUpperCase();
+    return { label: LABELS.includes(label) ? label : 'NEUTRAL', rationale: String(j.rationale || '') };
+  } catch {
+    return { label: 'NEUTRAL', rationale: 'judge output unparseable; defaulted to NEUTRAL' };
+  }
+}
+
 export async function runNli(cfg) {
   const v = cfg.validation || {};
   const dir = v.outDir || cfg.layerDir('V');
@@ -41,29 +61,7 @@ export async function runNli(cfg) {
 
   const rows = [];
   for (const p of pairs) {
-    let label;
-    let rationale = '';
-    if (client.provider === 'mock') {
-      label = lexicalJudge(p.assertion, p.source);
-      rationale = 'lexical heuristic (mock judge)';
-    } else {
-      const text = await client.complete({
-        system: 'You are a careful, blinded NLI judge.',
-        user: judgePrompt(p.assertion, p.source),
-        stage: 'v_nli',
-        json: true,
-        meta: { pair_id: p.id },
-      });
-      try {
-        const j = JSON.parse(text);
-        label = String(j.label || '').toUpperCase();
-        rationale = String(j.rationale || '');
-      } catch {
-        label = 'NEUTRAL';
-        rationale = 'judge output unparseable; defaulted to NEUTRAL';
-      }
-    }
-    if (!LABELS.includes(label)) label = 'NEUTRAL';
+    const { label, rationale } = await judgeOne(client, p.assertion, p.source, { pair_id: p.id });
     rows.push({ ...p, label, rationale });
   }
 
@@ -83,7 +81,11 @@ export async function runNli(cfg) {
   let controls = null;
   if (v.nliControls && fs.existsSync(v.nliControls)) {
     const cs = readJsonl(v.nliControls);
-    const hit = cs.filter((c) => lexicalJudge(c.assertion || c.text || '', c.source || '') === c.gold).length;
+    let hit = 0;
+    for (const c of cs) {
+      const { label } = await judgeOne(client, c.assertion || c.text || '', c.source || '', { control_id: c.id });
+      if (label === c.gold) hit++;
+    }
     controls = { n: cs.length, correct: hit, accuracy: cs.length ? +(hit / cs.length).toFixed(4) : null };
   }
 

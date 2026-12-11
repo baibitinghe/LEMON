@@ -34,7 +34,7 @@ authors:
   - family-names: Zhou
     given-names: Haiyu
 preferred-citation:
-  type: article
+  type: generic
   title: "LEMON: An Evidence-Traceable Framework for Building Trustworthy Medical Knowledge Graphs With Multiagent Large Language Models - Development and Validation in Lung Cancer Imaging"
   year: 2026
   authors:

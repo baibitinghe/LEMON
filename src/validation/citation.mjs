@@ -7,7 +7,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { writeJson, log as L } from '../util.mjs';
+import { writeJson } from '../util.mjs';
 
 const DOI_RE = /10\.\d{4,9}\/[^\s,;)\]>"']+/g;
 

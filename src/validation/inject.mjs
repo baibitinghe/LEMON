@@ -6,7 +6,6 @@
 // only its span is taken from a different chunk, so it cannot land verbatim in
 // the chunk it claims.
 
-import fs from 'node:fs';
 import path from 'node:path';
 import { readJsonl, writeJson, writeJsonl, sha256Text, exists } from '../util.mjs';
 
