@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500" role="img" aria-label="LEMON open-source badge">
+  <rect width="1600" height="500" fill="#0f172a"/>
+  <rect x="2" y="2" width="1596" height="496" fill="none" stroke="#334155" stroke-width="3"/>
+  <circle cx="165" cy="250" r="85" fill="#fde047"/>
+  <text x="118" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="104" font-weight="700" fill="#0f172a">L</text>
+  <text x="300" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="96" font-weight="700" fill="#ffffff">LEMON</text>
+  <text x="305" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#cbd5e1">Open-source research software</text>
+  <text x="305" y="306" font-family="Consolas, Menlo, monospace" font-size="30" fill="#fde047">MIT License  ·  SPDX: MIT  ·  v0.1.0</text>
+  <text x="305" y="366" font-family="Consolas, Menlo, monospace" font-size="30" fill="#93c5fd">github.com/baibitinghe/LEMON</text>
+  <text x="305" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#cbd5e1">Contract-driven, evidence-traceable medical knowledge graphs</text>
+  <ellipse cx="1435" cy="95" rx="76" ry="26" fill="none" stroke="#fde047" stroke-width="2"/>
+  <text x="1435" y="103" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#fde047">PUBLIC</text>
+</svg>
